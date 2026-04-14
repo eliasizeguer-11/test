@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="32" fill="#07071a"/>
+  <!-- Outer ring cyan -->
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.9"/>
+  <!-- Inner ring purple -->
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#7b2fff" stroke-width="1.5" opacity="0.7"/>
+  <!-- Inner background -->
+  <circle cx="32" cy="32" r="22" fill="#0d0d2b"/>
+  <!-- EI text -->
+  <text x="32" y="38" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="18" fill="#00d4ff" letter-spacing="1">EI</text>
+  <!-- Glow filter -->
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <text x="32" y="38" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="18" fill="#00d4ff" letter-spacing="1" filter="url(#glow)">EI</text>
+</svg>

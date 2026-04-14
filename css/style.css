@@ -886,6 +886,111 @@ body {
 
 .hidden { display: none !important; }
 
+/* ============================================================
+   BTS SIO COMPETENCY CARDS
+============================================================ */
+.comp-section-label {
+  grid-column: 1 / -1;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--txt2);
+  padding: 8px 0 4px;
+  border-bottom: 1px solid var(--glass-b);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.comp-section-label span { color: var(--cyan); font-size: 1rem; }
+.bts-label { color: var(--purple); margin-top: 12px; }
+.bts-label span { color: var(--purple); }
+
+.bts-card {
+  grid-column: span 1;
+}
+
+.bts-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bts-code {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.bts-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+
+.bts-card-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.bts-desc {
+  font-size: 0.78rem;
+  color: var(--txt2);
+  line-height: 1.6;
+  margin-bottom: 14px;
+  font-style: italic;
+  border-left: 2px solid var(--glass-b);
+  padding-left: 10px;
+}
+
+.bts-reals-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--txt2);
+  margin-bottom: 8px;
+}
+
+.bts-reals { display: flex; flex-direction: column; gap: 8px; }
+
+.bts-real {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--glass-b);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.bts-real-name {
+  font-size: 0.82rem;
+  color: var(--txt);
+  font-weight: 500;
+}
+.bts-real-ctx {
+  font-size: 0.72rem;
+  color: var(--txt2);
+}
+.bts-real-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.62rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-top: 3px;
+  letter-spacing: 0.05em;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }

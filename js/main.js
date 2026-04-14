@@ -504,6 +504,83 @@ const SKILLS = [
 ];
 
 /* ============================================================
+   BTS SIO — TABLEAU DE SYNTHÈSE DES COMPÉTENCES
+============================================================ */
+const BTS_SIO = [
+  {
+    code: 'C1',
+    color: 'cyan',
+    icon: '🗄️',
+    title: 'Gérer le patrimoine informatique',
+    desc: 'Recenser et identifier les ressources numériques, exploiter des référentiels, gérer le cycle de vie du parc informatique.',
+    reals: [
+      { label: 'Manipulation de contacts JSON', ctx: 'Brevo · Terminal macOS', tag: 'cyan' },
+      { label: 'Filtrage et traitement de données', ctx: 'Scripts bash/zsh · jq', tag: 'cyan' },
+      { label: 'Gestion base de données Club de Lecture', ctx: 'MySQL · PDO · PHP', tag: 'purple' }
+    ]
+  },
+  {
+    code: 'C2',
+    color: 'purple',
+    icon: '🛠️',
+    title: 'Répondre aux incidents et aux demandes d\'assistance et d\'évolution',
+    desc: 'Collecter, suivre et orienter les demandes, traiter les incidents, superviser et surveiller les systèmes.',
+    reals: [
+      { label: 'Monitoring applicatif Datadog', ctx: 'Brevo · Dashboards · Alertes', tag: 'purple' },
+      { label: 'Reports d\'erreurs Sentry', ctx: 'Brevo · GitHub Pull Requests', tag: 'purple' },
+      { label: 'Analyse et classification des incidents', ctx: 'Criticité · Fréquence · Impact', tag: 'pink' }
+    ]
+  },
+  {
+    code: 'C3',
+    color: 'pink',
+    icon: '🌐',
+    title: 'Développer la présence en ligne de l\'organisation',
+    desc: 'Participer à la valorisation de l\'image de l\'organisation sur les médias numériques, référencer les services en ligne.',
+    reals: [
+      { label: 'Développement Portfolio personnel', ctx: 'HTML · CSS · JavaScript · GitHub Pages', tag: 'cyan' },
+      { label: 'Application web Club de Lecture', ctx: 'PHP · MySQL · Interface utilisateur', tag: 'pink' }
+    ]
+  },
+  {
+    code: 'C4',
+    color: 'green',
+    icon: '📋',
+    title: 'Travailler en mode projet',
+    desc: 'Analyser les objectifs et les modalités d\'organisation d\'un projet, planifier les activités, rendre compte de son activité.',
+    reals: [
+      { label: 'Développement Golang chez Brevo', ctx: 'Agile · Sprints · Stand-ups en anglais', tag: 'green' },
+      { label: 'Projet Club de Lecture BTS', ctx: 'Conception · Développement · Livraison', tag: 'green' },
+      { label: 'Code reviews & Pull Requests', ctx: 'GitHub · Collaboration internationale', tag: 'purple' }
+    ]
+  },
+  {
+    code: 'C5',
+    color: 'gold',
+    icon: '🚀',
+    title: 'Mettre à disposition des utilisateurs un service informatique',
+    desc: 'Réaliser les tests d\'intégration et d\'acceptation, déployer un service, accompagner les utilisateurs.',
+    reals: [
+      { label: 'Déploiement Club de Lecture', ctx: 'Apache · MAMP · Gestion des rôles utilisateurs', tag: 'cyan' },
+      { label: 'Contribution aux microservices Brevo', ctx: 'Go · Services en production · CI/CD', tag: 'gold' },
+      { label: 'Upload/download sécurisé de documents', ctx: 'PHP · Contrôle d\'accès · readfile()', tag: 'purple' }
+    ]
+  },
+  {
+    code: 'C6',
+    color: 'green',
+    icon: '📈',
+    title: 'Organiser son développement professionnel',
+    desc: 'Mettre en place son environnement d\'apprentissage personnel, gérer son identité professionnelle, développer son projet professionnel.',
+    reals: [
+      { label: 'Veille technologique — Agent IA Vinted', ctx: 'LLM · Computer Vision · Open Banking', tag: 'gold' },
+      { label: 'Formation BTS SIO SLAM en alternance', ctx: 'Brevo Paris · Équipes internationales', tag: 'green' },
+      { label: 'Développement de l\'anglais professionnel', ctx: 'Réunions · PRs · Communication Inde/Paris', tag: 'green' }
+    ]
+  }
+];
+
+/* ============================================================
    NAVIGATION
 ============================================================ */
 let currentSection = 'home';
@@ -617,10 +694,16 @@ function renderSkills() {
   const grid = document.getElementById('comp-grid');
   grid.innerHTML = '';
 
+  // ---- Section header: compétences techniques ----
+  const h1 = document.createElement('div');
+  h1.className = 'comp-section-label';
+  h1.innerHTML = '<span>⬡</span> Compétences Techniques';
+  grid.appendChild(h1);
+
   SKILLS.forEach((cat, ci) => {
     const card = document.createElement('div');
     card.className = 'comp-card';
-    card.style.animationDelay = `${ci * 0.1}s`;
+    card.style.animationDelay = `${ci * 0.08}s`;
 
     let inner = `<div class="comp-card-title" style="color:var(--${cat.color});text-shadow:0 0 10px var(--${cat.color})">${cat.title}</div>`;
 
@@ -642,6 +725,45 @@ function renderSkills() {
     }
 
     card.innerHTML = inner;
+    grid.appendChild(card);
+  });
+
+  // ---- Section header: BTS SIO ----
+  const h2 = document.createElement('div');
+  h2.className = 'comp-section-label bts-label';
+  h2.innerHTML = '<span>◈</span> Tableau de Synthèse BTS SIO — Réalisations Professionnelles';
+  grid.appendChild(h2);
+
+  // ---- BTS SIO competency cards ----
+  BTS_SIO.forEach((c, ci) => {
+    const card = document.createElement('div');
+    card.className = 'comp-card bts-card';
+    card.style.animationDelay = `${(SKILLS.length + ci) * 0.08}s`;
+
+    const tagColor = (t) => {
+      const map = { cyan:'rgba(0,212,255,0.12)', purple:'rgba(123,47,255,0.12)', pink:'rgba(255,0,110,0.12)', green:'rgba(0,255,136,0.12)', gold:'rgba(255,215,0,0.12)' };
+      const border = { cyan:'rgba(0,212,255,0.4)', purple:'rgba(123,47,255,0.4)', pink:'rgba(255,0,110,0.4)', green:'rgba(0,255,136,0.4)', gold:'rgba(255,215,0,0.4)' };
+      const col = { cyan:'#00d4ff', purple:'#7b2fff', pink:'#ff006e', green:'#00ff88', gold:'#ffd700' };
+      return `background:${map[t]};border:1px solid ${border[t]};color:${col[t]}`;
+    };
+
+    const realsHtml = c.reals.map(r => `
+      <div class="bts-real">
+        <div class="bts-real-name">${r.label}</div>
+        <div class="bts-real-ctx">${r.ctx}</div>
+        <span class="bts-real-tag" style="${tagColor(r.tag)}">${r.ctx.split('·')[0].trim()}</span>
+      </div>`).join('');
+
+    card.innerHTML = `
+      <div class="bts-card-header">
+        <div class="bts-code" style="color:var(--${c.color});border-color:var(--${c.color});box-shadow:0 0 10px var(--${c.color})">${c.code}</div>
+        <div class="bts-icon">${c.icon}</div>
+        <div class="bts-card-title" style="color:var(--${c.color})">${c.title}</div>
+      </div>
+      <p class="bts-desc">${c.desc}</p>
+      <div class="bts-reals-label">Réalisations associées</div>
+      <div class="bts-reals">${realsHtml}</div>`;
+
     grid.appendChild(card);
   });
 
